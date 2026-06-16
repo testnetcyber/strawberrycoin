@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$STRWBRY — Strawberry Coin</title>
+<style>
+  :root{
+    --pulp: #ff3b6b;
+    --pulp-dark: #c4123f;
+    --leaf: #2f8f4e;
+    --cream: #fff4ef;
+    --seed: #ffe27a;
+    --ink: #2b0d12;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    overflow-x:hidden;
+  }
+
+  @font-face{
+    font-family:'system-serif';
+    src:local('Georgia');
+  }
+
+  .display{
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight:700;
+    letter-spacing:-0.02em;
+  }
+
+  /* Seed pattern background dots */
+  .seeds{
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(var(--seed) 2px, transparent 2.5px);
+    background-size: 28px 28px;
+    opacity:0.35;
+    pointer-events:none;
+  }
+
+  header{
+    position:relative;
+    background: linear-gradient(160deg, var(--pulp) 0%, var(--pulp-dark) 70%);
+    color:white;
+    padding: 64px 24px 90px;
+    text-align:center;
+    overflow:hidden;
+  }
+
+  .leaf-crown{
+    width:90px;
+    height:90px;
+    margin:0 auto 18px;
+    position:relative;
+    z-index:2;
+  }
+
+  .leaf-crown svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.25));}
+
+  h1.ticker{
+    font-size: clamp(2.6rem, 9vw, 4.6rem);
+    line-height:1;
+    margin-bottom:10px;
+    position:relative;
+    z-index:2;
+    text-shadow: 0 4px 0 rgba(0,0,0,0.12);
+  }
+
+  .coinname{
+    font-size:1rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    opacity:0.85;
+    margin-bottom:28px;
+    position:relative;
+    z-index:2;
+  }
+
+  .ca-box{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:rgba(0,0,0,0.22);
+    border:1px solid rgba(255,255,255,0.3);
+    border-radius:999px;
+    padding:10px 18px;
+    font-family:'Courier New', monospace;
+    font-size:0.78rem;
+    max-width:90vw;
+    position:relative;
+    z-index:2;
+    cursor:pointer;
+    transition:background 0.2s ease;
+  }
+  .ca-box:hover{background:rgba(0,0,0,0.32);}
+  .ca-box span#caText{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    max-width:60vw;
+  }
+  .ca-box .copy-icon{flex:0 0 auto;font-size:0.9rem;}
+  .copied-msg{
+    display:block;
+    margin-top:10px;
+    font-size:0.75rem;
+    color:var(--seed);
+    height:14px;
+    position:relative;
+    z-index:2;
+  }
+
+  .wave{
+    position:absolute;
+    bottom:-1px;
+    left:0;
+    width:100%;
+    display:block;
+  }
+
+  main{
+    max-width:880px;
+    margin:0 auto;
+    padding: 0 24px 80px;
+    position:relative;
+  }
+
+  .panel{
+    background:white;
+    border-radius:28px;
+    padding:34px 28px;
+    margin-top:-50px;
+    position:relative;
+    z-index:3;
+    box-shadow: 0 20px 50px -20px rgba(196,18,63,0.35);
+    text-align:center;
+  }
+
+  .panel p.tag{
+    font-size:1.15rem;
+    line-height:1.6;
+    color:#5a2230;
+    max-width:520px;
+    margin:0 auto;
+  }
+
+  .panel p.tag b{color:var(--pulp-dark);}
+
+  .cta-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:14px;
+    margin-top:28px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:14px;
+    font-weight:700;
+    text-decoration:none;
+    font-size:0.95rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border:2px solid transparent;
+  }
+  .btn:hover{transform:translateY(-3px);}
+
+  .btn-primary{
+    background:var(--leaf);
+    color:white;
+    box-shadow:0 10px 20px -8px rgba(47,143,78,0.6);
+  }
+  .btn-primary:hover{box-shadow:0 14px 26px -8px rgba(47,143,78,0.7);}
+
+  .btn-secondary{
+    background:white;
+    color:var(--pulp-dark);
+    border-color:var(--pulp);
+  }
+  .btn-secondary:hover{background:var(--pulp);color:white;}
+
+  .grid-section{
+    margin-top:60px;
+  }
+
+  .seed-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:36px;
+  }
+  .seed-row .num{
+    font-family:Georgia,serif;
+    font-weight:700;
+    font-size:1rem;
+    color:var(--pulp-dark);
+    background:var(--seed);
+    width:34px;height:34px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex:0 0 auto;
+  }
+  .seed-row h2{
+    font-size:1.4rem;
+    font-family:Georgia,serif;
+    color:var(--ink);
+  }
+
+  .links-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap:16px;
+  }
+
+  .link-card{
+    background:white;
+    border:2px solid #ffd9e2;
+    border-radius:18px;
+    padding:22px;
+    text-decoration:none;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:14px;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+  }
+  .link-card:hover{
+    border-color:var(--pulp);
+    transform:translateY(-3px);
+  }
+  .link-card .icon{
+    font-size:1.6rem;
+    flex:0 0 auto;
+    width:42px;height:42px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--cream);
+    border-radius:12px;
+  }
+  .link-card .meta strong{display:block;font-size:0.95rem;}
+  .link-card .meta span{font-size:0.78rem;color:#8a5a64;}
+
+  footer{
+    text-align:center;
+    padding:36px 24px 50px;
+    font-size:0.78rem;
+    color:#a9707d;
+  }
+
+  footer .disclaimer{
+    max-width:480px;
+    margin:0 auto 14px;
+    line-height:1.6;
+  }
+
+  @media (max-width:480px){
+    .panel{padding:28px 18px;border-radius:22px;}
+    .ca-box span#caText{max-width:48vw;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="seeds"></div>
+
+  <div class="leaf-crown">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g>
+        <ellipse cx="50" cy="55" rx="34" ry="38" fill="#ff3b6b" stroke="#c4123f" stroke-width="2"/>
+        <ellipse cx="50" cy="55" rx="34" ry="38" fill="url(#grad)" opacity="0.5"/>
+        <circle cx="38" cy="48" r="2" fill="#ffe27a"/>
+        <circle cx="58" cy="44" r="2" fill="#ffe27a"/>
+        <circle cx="48" cy="62" r="2" fill="#ffe27a"/>
+        <circle cx="62" cy="60" r="2" fill="#ffe27a"/>
+        <circle cx="34" cy="64" r="2" fill="#ffe27a"/>
+        <circle cx="56" cy="74" r="2" fill="#ffe27a"/>
+        <circle cx="40" cy="78" r="2" fill="#ffe27a"/>
+        <path d="M50 22 C40 8, 20 14, 16 24 C28 28, 38 22, 50 22 Z" fill="#2f8f4e"/>
+        <path d="M50 22 C60 8, 80 14, 84 24 C72 28, 62 22, 50 22 Z" fill="#3aa861"/>
+        <path d="M50 22 C46 10, 50 6, 50 6 C54 14, 54 18, 50 22 Z" fill="#2f8f4e"/>
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#ff3b6b" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </g>
+    </svg>
+  </div>
+
+  <h1 class="ticker display">$STRWBRY</h1>
+  <div class="coinname">Strawberry &nbsp;•&nbsp; Solana Memecoin</div>
+
+  <div class="ca-box" id="caBox" onclick="copyCA()">
+    <span id="caText">0x027bfks0278nfbsksns0</span>
+    <span class="copy-icon">⧉</span>
+  </div>
+  <span class="copied-msg" id="copiedMsg"></span>
+</header>
+
+<main>
+  <div class="panel">
+    <p class="tag">Manis di luar, <b>juicy</b> di dalam. $STRWBRY tumbuh dari komunitas kecil yang percaya satu hal sederhana: koin yang fun harus tetap punya rasa.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://pump.fun/0x027bfks0278nfbsksns0" target="_blank" rel="noopener">🍓 Beli di pump.fun</a>
+      <a class="btn btn-secondary" href="https://dexscreener.com/solana/0x027bfks0278nfbsksns0" target="_blank" rel="noopener">📊 Lihat Chart</a>
+    </div>
+  </div>
+
+  <div class="grid-section">
+    <div class="seed-row">
+      <div class="num">🌱</div>
+      <h2 class="display">Gabung Komunitas</h2>
+    </div>
+    <div class="links-grid">
+      <a class="link-card" href="https://x.com/strwberryxpksu" target="_blank" rel="noopener">
+        <div class="icon">𝕏</div>
+        <div class="meta">
+          <strong>Twitter / X</strong>
+          <span>@strwberryxpksu</span>
+        </div>
+      </a>
+      <a class="link-card" href="https://t.me/+jesnhsjdjHdbi" target="_blank" rel="noopener">
+        <div class="icon">✈️</div>
+        <div class="meta">
+          <strong>Telegram</strong>
+          <span>Gabung grup komunitas</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p class="disclaimer">$STRWBRY adalah memecoin komunitas tanpa nilai intrinsik atau ekspektasi keuntungan finansial. Selalu DYOR (Do Your Own Research) sebelum membeli aset kripto apa pun.</p>
+  <p>🍓 $STRWBRY — made with love, not financial advice.</p>
+</footer>
+
+<script>
+function copyCA(){
+  const ca = document.getElementById('caText').innerText;
+  navigator.clipboard.writeText(ca).then(()=>{
+    const msg = document.getElementById('copiedMsg');
+    msg.textContent = "Disalin!";
+    setTimeout(()=>{ msg.textContent = ""; }, 1500);
+  });
+}
+</script>
+
+</body>
+</html>
